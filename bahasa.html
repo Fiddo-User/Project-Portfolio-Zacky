@@ -1,0 +1,386 @@
+<script>
+  /**
+   * =========================================================================
+   * MODUL BAHASA (bahasa.html) — INDONESIA & ENGLISH ENGINE
+   * =========================================================================
+   * Menangani terjemahan seluruh antarmuka (UI) serta pemetaan konten dinamis
+   * dari 8 sheet Google Spreadsheet agar pergantian bahasa ID <-> EN berjalan
+   * mulus tanpa ada teks yang tertinggal.
+   */
+  window.BAHASA = {
+    ui: {
+      id: {
+        nav_gallery: "Galeri",
+        nav_experience: "Pengalaman",
+        nav_certs: "Sertifikasi",
+        nav_edu: "Pendidikan",
+        nav_honors: "Penghargaan",
+        nav_activity: "Aktivitas",
+        theme_dark: "Gelap",
+        theme_light: "Terang",
+        hero_role_sub: "AI Front-End Developer · GSA Batch 2 '26",
+        scroll_explore: "Gulir Portofolio",
+        gallery_script: "Momen",
+        gallery_hint: "Klik foto untuk memperbesar · Google Student Ambassador Indonesia",
+        stat_entries: "Total Entri",
+        stat_exp: "Pengalaman",
+        stat_certs: "Sertifikasi",
+        stat_gpa: "IPK Sem 5",
+        stat_followers: "Pengikut",
+        stat_connections: "Koneksi",
+        skills_eyebrow: "// ARSENAL TEKNOLOGI",
+        skills_title: "Keahlian & Teknologi Utama",
+        eyebrow_exp: "01 / SPREADSHEET: PENGALAMAN",
+        eyebrow_cert: "02 / SPREADSHEET: LISENSI & SERTIFIKASI",
+        eyebrow_edu: "03 / SPREADSHEET: PENDIDIKAN & SUKARELAWAN",
+        eyebrow_honors: "04 / SPREADSHEET: PENGHARGAAN & ORGANISASI",
+        eyebrow_act: "05 / SPREADSHEET: AKTIVITAS LINKEDIN",
+        exp_script: "Perjalanan",
+        exp_title: "EXPERIENCE",
+        cert_script: "Kredensial",
+        cert_title: "CERTIFIED",
+        edu_script: "Fondasi",
+        edu_title: "ACADEMIC",
+        honors_script: "Apresiasi",
+        honors_title: "HONORS",
+        act_script: "Terbaru",
+        act_title: "DISPATCH",
+        tab_awards: "Penghargaan (4)",
+        tab_orgs: "Organisasi (2)",
+        filter_all: "Semua",
+        filter_google: "Google",
+        filter_community: "Komunitas",
+        filter_tech: "AI & Tech",
+        filter_studio: "3D Studio",
+        search_ph: "Cari sertifikasi atau ID...",
+        copy_id: "Salin ID",
+        copied_msg: "Credential ID berhasil disalin!",
+        vol_badge: "SUKARELAWAN · VOLUNTEERING",
+        view_linkedin: "Lihat di LinkedIn",
+        footer_cta: "LET'S CONNECT",
+        footer_note: "Portofolio editorial ini terhubung langsung ke Google Spreadsheet Anda melalui Google Apps Script (8 Sheet dinamis).",
+        btn_sheet: "Sumber Sheet",
+        back_top: "Kembali ke Atas",
+        no_match: "Tidak ada data yang cocok.",
+        lang_switched: "Bahasa diubah ke Indonesia"
+      },
+      en: {
+        nav_gallery: "Gallery",
+        nav_experience: "Experience",
+        nav_certs: "Certifications",
+        nav_edu: "Education",
+        nav_honors: "Honors",
+        nav_activity: "Activity",
+        theme_dark: "Dark",
+        theme_light: "Light",
+        hero_role_sub: "AI Front-End Developer · GSA Batch 2 '26",
+        scroll_explore: "Scroll Portfolio",
+        gallery_script: "Moments",
+        gallery_hint: "Click any photo to zoom · Google Student Ambassador Indonesia",
+        stat_entries: "Total Entries",
+        stat_exp: "Experiences",
+        stat_certs: "Certifications",
+        stat_gpa: "Sem 5 GPA",
+        stat_followers: "Followers",
+        stat_connections: "Connections",
+        skills_eyebrow: "// TECH ARSENAL",
+        skills_title: "Core Tech Stack & Capabilities",
+        eyebrow_exp: "01 / SPREADSHEET: EXPERIENCE",
+        eyebrow_cert: "02 / SPREADSHEET: LICENSES & CERTIFICATIONS",
+        eyebrow_edu: "03 / SPREADSHEET: EDUCATION & VOLUNTEERING",
+        eyebrow_honors: "04 / SPREADSHEET: AWARDS & ORGANIZATIONS",
+        eyebrow_act: "05 / SPREADSHEET: LINKEDIN ACTIVITY",
+        exp_script: "Journey",
+        exp_title: "EXPERIENCE",
+        cert_script: "Credentials",
+        cert_title: "CERTIFIED",
+        edu_script: "Foundation",
+        edu_title: "ACADEMIC",
+        honors_script: "Recognition",
+        honors_title: "HONORS",
+        act_script: "Updates",
+        act_title: "DISPATCH",
+        tab_awards: "Awards (4)",
+        tab_orgs: "Organizations (2)",
+        filter_all: "All",
+        filter_google: "Google",
+        filter_community: "Community",
+        filter_tech: "AI & Tech",
+        filter_studio: "3D Studio",
+        search_ph: "Search certs or ID...",
+        copy_id: "Copy ID",
+        copied_msg: "Credential ID copied to clipboard!",
+        vol_badge: "VOLUNTEERING · COMMUNITY",
+        view_linkedin: "View on LinkedIn",
+        footer_cta: "LET'S CONNECT",
+        footer_note: "This editorial portfolio is connected live to your Google Spreadsheet via Google Apps Script (8 dynamic sheets).",
+        btn_sheet: "Source Sheet",
+        back_top: "Back to Top",
+        no_match: "No matching records found.",
+        lang_switched: "Language switched to English"
+      }
+    },
+
+    // Pemetaan terjemahan konten dinamis dari Spreadsheet (berdasarkan kata kunci unik)
+    contentMap: {
+      experiences: {
+        "google student ambassador": {
+          role: { id: "Google Student Ambassador", en: "Google Student Ambassador" },
+          date: { id: "Okt 2026 - Sekarang · 2 bulan", en: "Oct 2026 - Present · 2 months" },
+          loc: { id: "Indonesia", en: "Indonesia" },
+          desc: {
+            id: "Terpilih sebagai Google Student Ambassador 2026 (Batch 2) mewakili Universitas Yudharta Pasuruan (dari 85.000+ pendaftar nasional) untuk mendorong adopsi AI dan membangun komunitas teknologi mahasiswa. Pencapaian utama: Top 500 Tier – Gemini Rising Star, memfasilitasi empat workshop & sesi belajar Gemini AI di kampus, Office Tour & Inaugurasi di Jakarta, serta membina pemanfaatan Google AI secara etis.",
+            en: "Selected as a Google Student Ambassador 2026 (Batch 2) representing Universitas Yudharta Pasuruan (chosen from over 85,000 applicants nationwide) to champion AI adoption and build an active student tech community. Key Achievements: Top 500 Tier – Gemini Rising Star; organized and facilitated four campus workshops and study group sessions on Gemini AI; Office Tour & Inauguration in Jakarta."
+          }
+        },
+        "office tour": {
+          role: { id: "Office Tour & Inaugurasi Google Student Ambassador", en: "Office Tour & Inauguration Google Student Ambassador" },
+          date: { id: "Okt 2026 - Sekarang · 2 bulan", en: "Oct 2026 - Present · 2 months" },
+          loc: { id: "Jakarta Selatan, Indonesia", en: "South Jakarta, Jakarta, Indonesia" },
+          desc: {
+            id: "Mengikuti agenda resmi Office Tour Kantor Google Indonesia dan Inaugurasi Google Student Ambassador Batch 2 2026 di Jakarta Selatan.",
+            en: "Participated in the official Google Indonesia Office Tour and Google Student Ambassador Batch 2 2026 Inauguration in South Jakarta."
+          }
+        },
+        "top 500 tier": {
+          role: { id: "Top 500 Tier Gemini Rising Star", en: "Top 500 Tier Gemini Rising Star" },
+          date: { id: "Nov 2026 - Sekarang · 1 bulan", en: "Nov 2026 - Present · 1 month" },
+          loc: { id: "Indonesia", en: "Indonesia" },
+          desc: {
+            id: "Meraih peringkat Top 500 Tier Gemini Rising Star dalam program Google Student Ambassador Indonesia.",
+            en: "Achieved Top 500 Tier Gemini Rising Star recognition within the Google Student Ambassador Indonesia program."
+          }
+        },
+        "community builder": {
+          role: { id: "Community Builder", en: "Community Builder" },
+          date: { id: "Sep 2025 - Sekarang · 1 tahun 3 bulan", en: "Sep 2025 - Present · 1 year 3 months" },
+          loc: { id: "Asia", en: "Asia" },
+          desc: {
+            id: "Berperan aktif sebagai Community Builder dalam ekosistem pengembang Dicoding Indonesia di tingkat Asia.",
+            en: "Actively contributing as a Community Builder across the Dicoding Indonesia developer ecosystem in Asia."
+          }
+        },
+        "campus ambassador": {
+          role: { id: "Campus Ambassador", en: "Campus Ambassador" },
+          date: { id: "Agu 2026 - Nov 2026 · 4 bulan", en: "Aug 2026 - Nov 2026 · 4 months" },
+          loc: { id: "Kampus / Jarak Jauh", en: "Campus / Remote" },
+          desc: {
+            id: "Menyelesaikan program MySkill Campus Ambassador Batch 3 (Agustus – November 2026) dan meraih predikat Ambassador Level 2 Prime. Mewakili MySkill di lingkungan kampus serta melampaui target kampanye dan keterlibatan komunitas.",
+            en: "Successfully completed the MySkill Campus Ambassador Batch 3 program (August – November 2026) and achieved the Ambassador Level 2 Prime distinction. Represented MySkill within the campus community, exceeded campaign and engagement milestones, and strengthened digital marketing and community building skills."
+          }
+        },
+        "arcade facilitator": {
+          role: { id: "Google Skills Arcade Facilitator 2026", en: "Google Skills Arcade Facilitator 2026" },
+          date: { id: "Jul 2026 - Sep 2026 · 3 bulan", en: "Jul 2026 - Sep 2026 · 3 months" },
+          loc: { id: "Indonesia", en: "Indonesia" },
+          desc: {
+            id: "Berperan aktif sebagai fasilitator dan pembelajar di Google Skills Arcade 2026. Meraih Top Achiever kategori Referee (Weekly Challenge 6), peringkat Top 35 Facilitator, Milestone 1 Facilitator, Ultimate Milestone, dan Verified Bonus Milestone sambil membimbing peserta di GCP.",
+            en: "Actively participated as a facilitator and learner in Google Skills Arcade 2026. Named Top Achiever in Referee category for Weekly Challenge 6; Ranked among Top 35 Facilitators and achieved Milestone 1 Facilitator; Earned Ultimate Milestone and verified Bonus Milestone while mentoring participants on GCP."
+          }
+        },
+        "peserta google skills": {
+          role: { id: "Peserta Google Skills Arcade 2026", en: "Google Skills Arcade 2026 Participant" },
+          date: { id: "Jul 2026 - Sep 2026 · 3 bulan", en: "Jul 2026 - Sep 2026 · 3 months" },
+          loc: { id: "Indonesia", en: "Indonesia" },
+          desc: {
+            id: "Berpartisipasi aktif di Google Skills Arcade 2026 dengan capaian Ultimate Milestone dan Verified Bonus Milestone melalui berbagai hands-on labs GCP di bidang Cloud Computing, Generative AI, Big Data, dan Cloud Security.",
+            en: "Actively participated in Google Skills Arcade 2026. Achieved Ultimate Milestone and verified Bonus Milestone; Completed numerous hands-on labs and technical challenges on GCP across Cloud Computing, Generative AI, Big Data, and Cloud Security."
+          }
+        },
+        "ai front-end": {
+          role: { id: "AI Front-End Developer", en: "AI Front-End Developer" },
+          date: { id: "Sep 2025 - Jun 2026 · 10 bulan", en: "Sep 2025 - Jun 2026 · 10 months" },
+          loc: { id: "Indonesia", en: "Indonesia" },
+          desc: {
+            id: "Menyelesaikan jalur AI Front-End Developer tingkat Expert (80 jam) di IDCamp Indosat Ooredoo Hutchison. Membangun antarmuka web responsif menggunakan JavaScript dan Tailwind CSS serta mengintegrasikan AI sisi klien dengan TensorFlow.js dan Transformers.js.",
+            en: "Completed AI Front-End Developer track at Expert level (80 hours) through IDCamp Indosat Ooredoo Hutchison. Built responsive web interfaces using JavaScript and Tailwind CSS; Integrated client-side and browser-based AI workflows powered by TensorFlow.js and Transformers.js."
+          }
+        },
+        "wrangler render": {
+          role: { id: "Wrangler Render", en: "Render Wrangler" },
+          date: { id: "Jan 2023 - Des 2023 · 1 tahun", en: "Jan 2023 - Dec 2023 · 1 year" },
+          loc: { id: "Malang, Jawa Timur, Indonesia", en: "Malang, East Java, Indonesia" },
+          desc: {
+            id: "Mengelola antrean render farm dan distribusi beban kerja secara efisien pada proyek animasi 3D, menganalisis log render untuk mengatasi kegagalan secara proaktif, serta mengoptimalkan performa perangkat keras studio.",
+            en: "Managed render farm queues and distributed workloads efficiently across 3D animation projects; Investigated render logs and resolved render failures proactively; Maximized studio hardware performance while collaborating with creative artists."
+          }
+        },
+        "3d modeler": {
+          role: { id: "3D Modeler, LRC, Render Wrangler", en: "3D Modeler, LRC, Render Wrangler" },
+          date: { id: "Jul 2022 - Des 2022 · 6 bulan", en: "Jul 2022 - Dec 2022 · 6 months" },
+          loc: { id: "Malang, Jawa Timur, Indonesia", en: "Malang, East Java, Indonesia" },
+          desc: {
+            id: "Membuat aset 3D berdetail tinggi, meningkatkan kualitas visual melalui alur Lighting, Rendering, dan Compositing (LRC), serta mengelola antrean dan pemecahan masalah render farm.",
+            en: "Crafted high-detail 3D assets; Elevated visual polish through Lighting, Rendering, and Compositing (LRC) workflows; Managed render farm queues and troubleshooting as a render wrangler."
+          }
+        }
+      },
+      education: {
+        "yudharta": {
+          degree: { id: "Gelar Sarjana · Teknik Informatika", en: "Bachelor's Degree · Informatics Engineering" },
+          gpa: { id: "IPK: 3.86 (Semester 5)", en: "GPA: 3.86 (Semester 5)" }
+        },
+        "prigen": {
+          degree: { id: "Intermedia / Multimedia", en: "Intermedia / Multimedia" },
+          gpa: { id: "Status: Lulus", en: "Status: Graduated" }
+        }
+      },
+      volunteering: {
+        period: { id: "Jul 2026 - Sep 2026 · 3 bulan", en: "Jul 2026 - Sep 2026 · 3 months" },
+        cause: { id: "Sains dan Teknologi", en: "Science and Technology" },
+        desc: {
+          id: "Memfasilitasi dan mendampingi peserta dalam program Google Skills Arcade 2026; Membantu peserta memahami materi, arsitektur cloud, dan hands-on labs; Mengelola ruang diskusi komunitas; Memantau perkembangan belajar peserta secara berkala.",
+          en: "Facilitated and mentored participants in the Google Skills Arcade 2026 program; Assisted learners in understanding cloud architecture, materials, and hands-on labs; Managed community discussion spaces and monitored learning progress regularly."
+        }
+      },
+      awards: {
+        "intechfest": {
+          title: { id: "Participant of Web Design Competition", en: "Participant of Web Design Competition" },
+          desc: {
+            id: 'Berpartisipasi dalam Web Design Competition pada Intechfest 2026 (3-10 Agustus 2026) bertema "Be Agile Pioneers, Anchor the Digital Acceleration", merancang dan mengimplementasikan antarmuka web yang fungsional, interaktif, dan berpusat pada pengguna (UI/UX).',
+            en: 'Participated in the Intechfest 2026 Web Design Competition (August 3–10, 2026) themed "Be Agile Pioneers, Anchor the Digital Acceleration", designing and implementing a functional, interactive, user-centered web interface (UI/UX).'
+          }
+        },
+        "idwebhost": {
+          title: { id: "Participant of Web Design Competition 2026", en: "Participant of Web Design Competition 2026" },
+          desc: {
+            id: 'Mengikuti kompetisi desain web tingkat nasional bertema "Designing the Future - Beyond Portfolio, Build Your Legacy", menampilkan proyek portofolio responsif dan inovatif.',
+            en: 'Competed in the national web design competition themed "Designing the Future - Beyond Portfolio, Build Your Legacy", showcasing a responsive and innovative portfolio project.'
+          }
+        },
+        "harapan 3": {
+          title: { id: "Juara Harapan 3 Lomba Mendesain Poster", en: "3rd Runner-Up — National Poster Design Competition" },
+          desc: {
+            id: "Penghargaan Juara Harapan 3 dalam kompetisi desain poster tingkat nasional oleh Kreativi_seni.",
+            en: "Awarded 3rd Runner-Up in the national poster design competition hosted by Kreativi_seni."
+          }
+        },
+        "juara 1": {
+          title: { id: "Juara 1 Lomba Membuat Poster", en: "1st Place — Poster Design Competition" },
+          desc: {
+            id: "Penghargaan Juara 1 dalam kompetisi pembuatan poster yang diselenggarakan oleh Direktorat Jendral Pendidikan Vokasi.",
+            en: "Awarded 1st Place in the poster design competition organized by the Directorate General of Vocational Education."
+          }
+        }
+      },
+      orgs: {
+        "himpunan": {
+          period: { id: "Jan 2025 - Des 2025", en: "Jan 2025 - Dec 2025" },
+          name: { id: "HIMPUNAN MAHASISWA TEKNIK INFORMATIKA", en: "INFORMATICS ENGINEERING STUDENT ASSOCIATION (HIMATIF)" },
+          role: { id: "Pengembangan Sumber Daya Manusia Dan Organisasi", en: "Human Resources & Organizational Development" },
+          desc: {
+            id: "Mengelola siklus sumber daya manusia organisasi (rekrutmen, seleksi, penempatan pengurus baru); Menyelenggarakan kaderisasi, pelatihan kepemimpinan, dan team-building; Melakukan pemantauan dan evaluasi kinerja divisi secara berkala.",
+            en: "Managed the organizational HR lifecycle (recruitment, selection, and onboarding of new board members); Organized leadership training, mentoring, and team-building programs; Conducted periodic division performance evaluations."
+          }
+        },
+        "osis": {
+          period: { id: "Des 2021 - Des 2023", en: "Dec 2021 - Dec 2023" },
+          name: { id: "OSIS", en: "Student Council (OSIS)" },
+          role: { id: "Sekbid Informatika", en: "Informatics Division" },
+          desc: {
+            id: "Pengurus OSIS pada Seksi Bidang (Sekbid) Informatika selama periode 2021–2023.",
+            en: "Served in the Informatics Division of the Student Council (OSIS) from 2021 to 2023."
+          }
+        }
+      },
+      activities: {
+        "multimodal": {
+          type: { id: "POSTINGAN", en: "LINKEDIN POST" },
+          followers: { id: "690 pengikut", en: "690 followers" },
+          content: {
+            id: "Inovasi Akademik Multimodal: Pengenalan GSA & Optimalisasi Gemini AI untuk Mahasiswa ✨ Pada Selasa, 03 November 2026, saya...",
+            en: "Multimodal Academic Innovation: Introducing GSA & Optimizing Gemini AI for University Students ✨ On Tuesday, November 3, 2026, I..."
+          }
+        },
+        "rising star": {
+          type: { id: "POSTINGAN", en: "LINKEDIN POST" },
+          followers: { id: "690 pengikut", en: "690 followers" },
+          content: {
+            id: "Code, Research, & Create: Pengenalan Google Student Ambassador & Optimalisasi Gemini AI untuk Akademik - Goes to Rising Star 1! ✨",
+            en: "Code, Research, & Create: Introducing Google Student Ambassador & Optimizing Gemini AI for Academics — Goes to Rising Star 1! ✨"
+          }
+        }
+      }
+    },
+
+    // Helper pintar: memetakan baris mentah dari Spreadsheet ke versi bilingual ID & EN
+    mapExperience: function(e) {
+      const hay = (e.role + " " + e.org).toLowerCase();
+      for (const key in this.contentMap.experiences) {
+        if (hay.indexOf(key) !== -1) {
+          const m = this.contentMap.experiences[key];
+          return { id: e.id, cat: e.cat, org: e.org, role: m.role, date: m.date, loc: m.loc, desc: m.desc };
+        }
+      }
+      return {
+        id: e.id, cat: e.cat, org: e.org,
+        role: { id: e.role, en: e.role },
+        date: { id: e.date, en: e.date },
+        loc: { id: e.loc === "Tidak tercantum" ? "Jarak Jauh" : e.loc, en: e.loc === "Tidak tercantum" ? "Remote" : e.loc },
+        desc: { id: e.desc, en: e.desc }
+      };
+    },
+
+    mapEducation: function(ed) {
+      const hay = ed.institution.toLowerCase();
+      for (const key in this.contentMap.education) {
+        if (hay.indexOf(key) !== -1) {
+          const m = this.contentMap.education[key];
+          return { institution: ed.institution, period: ed.period, degree: m.degree, gpa: m.gpa };
+        }
+      }
+      return {
+        institution: ed.institution, period: ed.period,
+        degree: { id: ed.degree, en: ed.degree },
+        gpa: { id: "IPK: " + ed.gpa, en: "GPA: " + ed.gpa }
+      };
+    },
+
+    mapVolunteering: function(v) {
+      return {
+        role: v.role, org: v.org,
+        period: this.contentMap.volunteering.period,
+        cause: this.contentMap.volunteering.cause,
+        desc: this.contentMap.volunteering.desc
+      };
+    },
+
+    mapAward: function(a) {
+      const hay = (a.title + " " + a.issuer).toLowerCase();
+      for (const key in this.contentMap.awards) {
+        if (hay.indexOf(key) !== -1) {
+          const m = this.contentMap.awards[key];
+          return { year: a.year, date: a.date, issuer: a.issuer, title: m.title, desc: m.desc };
+        }
+      }
+      return { year: a.year, date: a.date, issuer: a.issuer, title: { id: a.title, en: a.title }, desc: { id: a.desc, en: a.desc } };
+    },
+
+    mapOrg: function(o) {
+      const hay = o.name.toLowerCase();
+      for (const key in this.contentMap.orgs) {
+        if (hay.indexOf(key) !== -1) {
+          const m = this.contentMap.orgs[key];
+          return { year: o.year, period: m.period, name: m.name, role: m.role, desc: m.desc };
+        }
+      }
+      return { year: o.year, period: { id: o.period, en: o.period }, name: { id: o.name, en: o.name }, role: { id: o.role, en: o.role }, desc: { id: o.desc, en: o.desc } };
+    },
+
+    mapActivity: function(ac) {
+      const hay = ac.content.toLowerCase();
+      for (const key in this.contentMap.activities) {
+        if (hay.indexOf(key) !== -1) {
+          const m = this.contentMap.activities[key];
+          return { time: ac.time, type: m.type, followers: m.followers, content: m.content };
+        }
+      }
+      return {
+        time: ac.time,
+        type: { id: "POSTINGAN", en: "LINKEDIN POST" },
+        followers: { id: ac.followers, en: ac.followers },
+        content: { id: ac.content, en: ac.content }
+      };
+    }
+  };
+</script>
